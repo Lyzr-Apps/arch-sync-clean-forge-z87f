@@ -1,0 +1,28 @@
+{
+  "agent_name": "Notion Sync Agent",
+  "agent_id": "6996b3c2910fdc0fc93efe22",
+  "description": "Receives structured decision data from the manager and writes it to the designated Notion database, creating a new row with decision title, description, action items, owner, date, and status fields.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "sync_status": "string",
+      "notion_page_id": "string",
+      "notion_page_url": "string",
+      "database_name": "string",
+      "fields_synced": ["string"],
+      "message": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "sync_status": "success or failed",
+      "notion_page_id": "ID of the created Notion page",
+      "notion_page_url": "URL of the created Notion page",
+      "database_name": "Name of the target Notion database",
+      "fields_synced": ["sample string"],
+      "message": "Human-readable status message"
+    }
+  }
+}

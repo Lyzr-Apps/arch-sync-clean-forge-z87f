@@ -1,0 +1,89 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Architect Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "decision_sync_manager",
+        "type": "Agent",
+        "label": "Decision Sync Manager",
+        "nodeCategory": "agent",
+        "agent_id": "6996b3f2447fb92a7798a196",
+        "agent_type": "manager",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tools": [],
+        "managed_agents": [
+          "6996b3c2910fdc0fc93efe22",
+          "6996b3c27a21c1635e918e1b"
+        ]
+      },
+      {
+        "id": "notion_sync_agent",
+        "type": "Agent",
+        "label": "Notion Sync Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996b3c2910fdc0fc93efe22",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["notion"]
+      },
+      {
+        "id": "slack_alert_agent",
+        "type": "Agent",
+        "label": "Slack Alert Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996b3c27a21c1635e918e1b",
+        "agent_type": "sub-agent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["slack"]
+      },
+      {
+        "id": "doc_search_agent",
+        "type": "Agent",
+        "label": "Documentation Search Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996b3f312a930b84fc6281e",
+        "agent_type": "independent",
+        "model": "gpt-4.1",
+        "provider": "openai",
+        "temperature": 0.3,
+        "top_p": 1,
+        "tools": ["notion", "slack"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Sync Confirmation",
+        "nodeCategory": "end"
+      },
+      {
+        "id": "search_output_node",
+        "type": "Output",
+        "label": "Search Results",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "decision_sync_manager" },
+      { "source": "decision_sync_manager", "target": "notion_sync_agent" },
+      { "source": "decision_sync_manager", "target": "slack_alert_agent" },
+      { "source": "notion_sync_agent", "target": "output_node" },
+      { "source": "slack_alert_agent", "target": "output_node" },
+      { "source": "input_node", "target": "doc_search_agent" },
+      { "source": "doc_search_agent", "target": "search_output_node" }
+    ]
+  }
+}

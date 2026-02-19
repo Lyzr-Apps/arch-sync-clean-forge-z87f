@@ -1,0 +1,40 @@
+{
+  "agent_name": "Documentation Search Agent",
+  "agent_id": "6996b3f312a930b84fc6281e",
+  "description": "Searches across Notion pages and Slack message history based on the architect's natural language query, aggregates results, and presents unified findings with source links.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "query": "string",
+      "results": [
+        {
+          "title": "string",
+          "snippet": "string",
+          "source_type": "string",
+          "source_url": "string",
+          "date": "string"
+        }
+      ],
+      "total_results": "number",
+      "message": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "query": "The original search query",
+      "results": [
+        {
+          "title": "Title of the result",
+          "snippet": "Brief excerpt of matching content",
+          "source_type": "notion or slack",
+          "source_url": "Direct URL to the source",
+          "date": "Date of the content"
+        }
+      ],
+      "total_results": 0,
+      "message": "Summary message about the search"
+    }
+  }
+}

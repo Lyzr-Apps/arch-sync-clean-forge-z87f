@@ -1,0 +1,28 @@
+{
+  "agent_name": "Slack Alert Agent",
+  "agent_id": "6996b3c27a21c1635e918e1b",
+  "description": "Receives action items and ownership from the manager and posts formatted task alert messages to the specified Slack channel, tagging responsible owners.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "alert_status": "string",
+      "channel_name": "string",
+      "message_timestamp": "string",
+      "message_link": "string",
+      "owners_tagged": ["string"],
+      "message": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "alert_status": "success or failed",
+      "channel_name": "Name of the Slack channel",
+      "message_timestamp": "Slack message timestamp",
+      "message_link": "Permalink to the Slack message",
+      "owners_tagged": ["sample string"],
+      "message": "Human-readable status message"
+    }
+  }
+}

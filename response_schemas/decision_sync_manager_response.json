@@ -1,0 +1,44 @@
+{
+  "agent_name": "Decision Sync Manager",
+  "agent_id": "6996b3f2447fb92a7798a196",
+  "description": "Coordinates the decision capture workflow \u2014 parses the architect's input into structured action items and ownership, then routes to Notion sync and Slack alert sub-agents, and aggregates confirmation of both operations.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "result": {
+      "decision_title": "string",
+      "decision_summary": "string",
+      "action_items": [
+        {
+          "task": "string",
+          "owner": "string",
+          "status": "string"
+        }
+      ],
+      "notion_sync_status": "string",
+      "slack_alert_status": "string",
+      "notion_link": "string",
+      "slack_message_link": "string",
+      "overall_status": "string"
+    }
+  },
+  "example_response": {
+    "result": {
+      "decision_title": "Title of the architecture decision",
+      "decision_summary": "Summary of the decision",
+      "action_items": [
+        {
+          "task": "Task description",
+          "owner": "Person responsible",
+          "status": "Current status"
+        }
+      ],
+      "notion_sync_status": "Status of Notion sync operation",
+      "slack_alert_status": "Status of Slack alert operation",
+      "notion_link": "Link to the Notion page",
+      "slack_message_link": "Link to the Slack message",
+      "overall_status": "Overall status: success, partial, or failed"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "app_name": "ArchSync - Architecture Decision Sync Hub",
+  "agents": [
+    {
+      "agent_id": "6996b3f2447fb92a7798a196",
+      "name": "Decision Sync Manager",
+      "type": "manager",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "tools": [],
+      "managed_agents": [
+        "6996b3c2910fdc0fc93efe22",
+        "6996b3c27a21c1635e918e1b"
+      ],
+      "trigger": "Sync Decision on Dashboard",
+      "response_schema_file": "response_schemas/decision_sync_manager_response.json"
+    },
+    {
+      "agent_id": "6996b3c2910fdc0fc93efe22",
+      "name": "Notion Sync Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "tools": ["notion"],
+      "tool_actions": [
+        "NOTION_INSERT_ROW_DATABASE",
+        "NOTION_QUERY_DATABASE",
+        "NOTION_FETCH_DATABASE"
+      ],
+      "parent_agent": "6996b3f2447fb92a7798a196",
+      "trigger": "Auto (via Manager)",
+      "response_schema_file": "response_schemas/notion_sync_agent_response.json"
+    },
+    {
+      "agent_id": "6996b3c27a21c1635e918e1b",
+      "name": "Slack Alert Agent",
+      "type": "sub-agent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.2,
+      "tools": ["slack"],
+      "tool_actions": [
+        "SLACK_CHAT_POST_MESSAGE",
+        "SLACK_FIND_CHANNELS",
+        "SLACK_LIST_ALL_CHANNELS"
+      ],
+      "parent_agent": "6996b3f2447fb92a7798a196",
+      "trigger": "Auto (via Manager)",
+      "response_schema_file": "response_schemas/slack_alert_agent_response.json"
+    },
+    {
+      "agent_id": "6996b3f312a930b84fc6281e",
+      "name": "Documentation Search Agent",
+      "type": "independent",
+      "model": "gpt-4.1",
+      "provider": "openai",
+      "temperature": 0.3,
+      "tools": ["notion", "slack"],
+      "tool_actions": [
+        "NOTION_SEARCH_NOTION_PAGE",
+        "NOTION_QUERY_DATABASE",
+        "NOTION_FETCH_DATABASE",
+        "SLACK_FETCH_CONVERSATION_HISTORY",
+        "SLACK_LIST_ALL_CHANNELS",
+        "SLACK_FIND_CHANNELS"
+      ],
+      "trigger": "Search on Search Tab",
+      "response_schema_file": "response_schemas/documentation_search_agent_response.json"
+    }
+  ],
+  "tool_integrations": [
+    {
+      "tool_name": "notion",
+      "tool_source": "composio",
+      "used_by": ["Notion Sync Agent", "Documentation Search Agent"]
+    },
+    {
+      "tool_name": "slack",
+      "tool_source": "composio",
+      "used_by": ["Slack Alert Agent", "Documentation Search Agent"]
+    }
+  ]
+}
